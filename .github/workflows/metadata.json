@@ -1,0 +1,8 @@
+{
+  "name": "Seasonbound",
+  "description": "A hand-painted 2D atmospheric puzzle-platformer where you shift between Rain, Frost, and Wind to restore three dormant shrines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
