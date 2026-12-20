@@ -32,7 +32,7 @@ jobs:
           APP_DIR=$(dirname "$PKG_PATH")
           echo "Found project in: $APP_DIR"
           cd "$APP_DIR"
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           cd dist && zip -r "$GITHUB_WORKSPACE/seasonbound-html5.zip" .
 
