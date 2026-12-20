@@ -12,9 +12,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build
-      - run: cd dist && zip -r ../seasonbound-html5.zip .
+
+      - name: Locate or unzip project
+        run: |
+          if [ ! -f package.json ]; then
+            if ls *.zip 1> /dev/null 2>&1; then
+              unzip -o "$(ls *.zip | head -n 1)" -d extracted
+            fi
+          fi
+
+      - name: Build and zip dist
+        run: |
+          PKG_PATH=$(find . -name "package.json" -not -path "*/node_modules/*" | head -n 1)
+          if [ -z "$PKG_PATH" ]; then
+            echo "ERROR: Could not find package.json anywhere in this repository!"
+            ls -la
+            exit 1
+          fi
+          APP_DIR=$(dirname "$PKG_PATH")
+          echo "Found project in: $APP_DIR"
+          cd "$APP_DIR"
+          npm install
+          npm run build
+          cd dist && zip -r "$GITHUB_WORKSPACE/seasonbound-html5.zip" .
+
       - uses: actions/upload-artifact@v4
         with:
           name: seasonbound-html5
